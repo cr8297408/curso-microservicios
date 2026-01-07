@@ -10,6 +10,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+// Swagger
+import swaggerUi from "swagger-ui-express";
+import { specs } from "./Shared/Infrastructure/swagger";
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
+
 // Routes
 app.use(adultRoutes);
 app.use(childRoutes);
